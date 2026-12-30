@@ -1,0 +1,108 @@
+{
+  "run_id": "20261230T061212Z-41758108",
+  "endpoint": "https://lon1.digitaloceanspaces.com",
+  "bucket": "s3cas-lon1-20261230t060714-bd2f8a",
+  "options": {
+    "clients": "20",
+    "duration": "30s",
+    "etag": "quoted",
+    "faults": "net",
+    "prefix": "s3-cas-checker/20261230T061212Z-41758108/",
+    "sabotage": "none",
+    "seed": "1798611132833572000",
+    "workloads": "basic,register,append"
+  },
+  "basic": [
+    {
+      "name": "If-None-Match: * on an existing object is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061212Z-41758108/first",
+      "got_body": "20261230T061212Z-41758108/first"
+    },
+    {
+      "name": "If-Match with the current ETag, quoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T061212Z-41758108/second",
+      "got_body": "20261230T061212Z-41758108/second"
+    },
+    {
+      "name": "If-Match with a stale ETag, quoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061212Z-41758108/second",
+      "got_body": "20261230T061212Z-41758108/second"
+    },
+    {
+      "name": "If-Match with a stale ETag, unquoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061212Z-41758108/second",
+      "got_body": "20261230T061212Z-41758108/second"
+    },
+    {
+      "name": "If-Match with an ETag never issued is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061212Z-41758108/second",
+      "got_body": "20261230T061212Z-41758108/second"
+    },
+    {
+      "name": "If-Match with the current ETag, unquoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T061212Z-41758108/third",
+      "got_body": "20261230T061212Z-41758108/third"
+    },
+    {
+      "name": "If-None-Match: * on a missing object is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T061212Z-41758108/fresh",
+      "got_body": "20261230T061212Z-41758108/fresh"
+    },
+    {
+      "name": "a second If-None-Match: * is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061212Z-41758108/fresh",
+      "got_body": "20261230T061212Z-41758108/fresh"
+    }
+  ],
+  "register": {
+    "ops": 1680,
+    "by_outcome": {
+      "cas:fail": 488,
+      "cas:info": 48,
+      "cas:ok": 73,
+      "create:fail": 88,
+      "create:info": 8,
+      "read:info": 101,
+      "read:ok": 874
+    },
+    "linearizable": "yes",
+    "direct": {}
+  },
+  "append": {
+    "final_len": 80,
+    "acked": 73,
+    "refused": 617,
+    "unknown": 69
+  },
+  "faults": {
+    "append": {
+      "delayed": 327,
+      "lost": 78,
+      "duplicated": 83,
+      "undupable": 0
+    },
+    "register": {
+      "delayed": 332,
+      "lost": 83,
+      "duplicated": 74,
+      "undupable": 0
+    }
+  },
+  "pass": true
+}

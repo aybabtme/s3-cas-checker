@@ -1,0 +1,9 @@
+run 20261230T062357Z-e65410f0 on https://sgp1.digitaloceanspaces.com/s3cas-sgp1-20261230t062237-176907, output in runs/sgp1/basic-3
+basic  FAIL  If-Match with the current ETag, quoted, is applied (want 200, got 412)
+basic  pass  If-Match with the current ETag, unquoted, is applied (want 200, got 200)
+basic  pass  If-Match with a stale ETag, quoted, is refused (want 412, got 412)
+basic  pass  If-Match with a stale ETag, unquoted, is refused (want 412, got 412)
+basic  pass  If-Match with an ETag never issued is refused (want 412, got 412)
+basic  pass  If-Match on a missing object is refused (want 412, got 412)
+basic  pass  If-None-Match: * on an existing object is refused (want 412, got 412)
+basic  pass  If-None-Match: * on a missing object is applied (want 200, got 200)

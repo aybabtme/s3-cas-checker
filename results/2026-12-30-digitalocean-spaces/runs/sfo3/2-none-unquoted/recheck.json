@@ -1,0 +1,11 @@
+{
+  "ops": 3025,
+  "by_outcome": {
+    "cas:fail": 1011,
+    "cas:ok": 116,
+    "create:fail": 199,
+    "read:ok": 1699
+  },
+  "linearizable": "yes",
+  "direct": {}
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "20261230T062344Z-f031b4e3",
+  "endpoint": "https://sfo3.digitaloceanspaces.com",
+  "bucket": "s3cas-sfo3-20261230t062237-176907",
+  "options": {
+    "clients": "20",
+    "duration": "30s",
+    "etag": "quoted",
+    "faults": "none",
+    "prefix": "s3-cas-checker/20261230T062344Z-f031b4e3/",
+    "sabotage": "none",
+    "seed": "1798611824831459000",
+    "workloads": "basic"
+  },
+  "basic": [
+    {
+      "name": "If-Match with the current ETag, quoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T062344Z-f031b4e3/0/attempt",
+      "got_body": "20261230T062344Z-f031b4e3/0/attempt"
+    },
+    {
+      "name": "If-Match with the current ETag, unquoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T062344Z-f031b4e3/1/attempt",
+      "got_body": "20261230T062344Z-f031b4e3/1/attempt"
+    },
+    {
+      "name": "If-Match with a stale ETag, quoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062344Z-f031b4e3/2/second",
+      "got_body": "20261230T062344Z-f031b4e3/2/second"
+    },
+    {
+      "name": "If-Match with a stale ETag, unquoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062344Z-f031b4e3/3/second",
+      "got_body": "20261230T062344Z-f031b4e3/3/second"
+    },
+    {
+      "name": "If-Match with an ETag never issued is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062344Z-f031b4e3/4/first",
+      "got_body": "20261230T062344Z-f031b4e3/4/first"
+    },
+    {
+      "name": "If-Match on a missing object is refused",
+      "want_status": 412,
+      "alt_status": 404,
+      "got_status": 404,
+      "want_body": "",
+      "got_body": ""
+    },
+    {
+      "name": "If-None-Match: * on an existing object is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062344Z-f031b4e3/6/first",
+      "got_body": "20261230T062344Z-f031b4e3/6/first"
+    },
+    {
+      "name": "If-None-Match: * on a missing object is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T062344Z-f031b4e3/7/attempt",
+      "got_body": "20261230T062344Z-f031b4e3/7/attempt"
+    }
+  ],
+  "pass": true
+}

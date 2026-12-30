@@ -1,0 +1,75 @@
+{
+  "run_id": "20261230T062332Z-8eea0109",
+  "endpoint": "https://ric1.digitaloceanspaces.com",
+  "bucket": "s3cas-ric1-20261230t062237-176907",
+  "options": {
+    "clients": "20",
+    "duration": "30s",
+    "etag": "quoted",
+    "faults": "none",
+    "prefix": "s3-cas-checker/20261230T062332Z-8eea0109/",
+    "sabotage": "none",
+    "seed": "1798611812785773000",
+    "workloads": "basic"
+  },
+  "basic": [
+    {
+      "name": "If-Match with the current ETag, quoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T062332Z-8eea0109/0/attempt",
+      "got_body": "20261230T062332Z-8eea0109/0/attempt"
+    },
+    {
+      "name": "If-Match with the current ETag, unquoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T062332Z-8eea0109/1/attempt",
+      "got_body": "20261230T062332Z-8eea0109/1/attempt"
+    },
+    {
+      "name": "If-Match with a stale ETag, quoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062332Z-8eea0109/2/second",
+      "got_body": "20261230T062332Z-8eea0109/2/second"
+    },
+    {
+      "name": "If-Match with a stale ETag, unquoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062332Z-8eea0109/3/second",
+      "got_body": "20261230T062332Z-8eea0109/3/second"
+    },
+    {
+      "name": "If-Match with an ETag never issued is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062332Z-8eea0109/4/first",
+      "got_body": "20261230T062332Z-8eea0109/4/first"
+    },
+    {
+      "name": "If-Match on a missing object is refused",
+      "want_status": 412,
+      "alt_status": 404,
+      "got_status": 412,
+      "want_body": "",
+      "got_body": ""
+    },
+    {
+      "name": "If-None-Match: * on an existing object is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T062332Z-8eea0109/6/first",
+      "got_body": "20261230T062332Z-8eea0109/6/first"
+    },
+    {
+      "name": "If-None-Match: * on a missing object is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T062332Z-8eea0109/7/attempt",
+      "got_body": "20261230T062332Z-8eea0109/7/attempt"
+    }
+  ],
+  "pass": true
+}

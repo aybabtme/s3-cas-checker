@@ -1,0 +1,12 @@
+run 20261230T061518Z-c2952a90 on https://nyc3.digitaloceanspaces.com/s3cas-nyc3-20261230t060714-bd2f8a, output in runs/nyc3/4-net-unquoted
+basic  pass  If-None-Match: * on an existing object is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, quoted, is applied (want 200, got 200)
+basic  pass  If-Match with a stale ETag, quoted, is refused (want 412, got 412)
+basic  pass  If-Match with a stale ETag, unquoted, is refused (want 412, got 412)
+basic  pass  If-Match with an ETag never issued is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, unquoted, is applied (want 200, got 200)
+basic  pass  If-None-Match: * on a missing object is applied (want 200, got 200)
+basic  pass  a second If-None-Match: * is refused (want 412, got 412)
+register  2168 ops map[cas:fail:606 cas:info:75 cas:ok:93 create:fail:115 create:info:13 read:info:132 read:ok:1134]  linearizable=yes  double-cas=0 double-create=0
+append  final=98 acked=88 refused=760 unknown=89  lost=0 phantom=0 duplicated=0 unexpected=0
+PASS

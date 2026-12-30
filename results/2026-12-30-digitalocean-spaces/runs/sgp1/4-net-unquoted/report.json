@@ -1,0 +1,109 @@
+{
+  "run_id": "20261230T061306Z-e1a0a4fb",
+  "endpoint": "https://sgp1.digitaloceanspaces.com",
+  "bucket": "s3cas-sgp1-20261230t060714-bd2f8a",
+  "options": {
+    "clients": "20",
+    "duration": "30s",
+    "etag": "unquoted",
+    "faults": "net",
+    "prefix": "s3-cas-checker/20261230T061306Z-e1a0a4fb/",
+    "sabotage": "none",
+    "seed": "1798611186764383000",
+    "workloads": "basic,register,append"
+  },
+  "basic": [
+    {
+      "name": "If-None-Match: * on an existing object is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061306Z-e1a0a4fb/first",
+      "got_body": "20261230T061306Z-e1a0a4fb/first"
+    },
+    {
+      "name": "If-Match with the current ETag, quoted, is applied",
+      "want_status": 200,
+      "got_status": 412,
+      "want_body": "20261230T061306Z-e1a0a4fb/second",
+      "got_body": "20261230T061306Z-e1a0a4fb/first",
+      "error": "operation error S3: PutObject, https response error StatusCode: 412, RequestID: tx0000000a3b034f27c0efa-006b34a0f5-7e1bc000-sgp1b, HostID: 7e1bc000-sgp1b-sgp1-zg02, api error PreconditionFailed: UnknownError"
+    },
+    {
+      "name": "If-Match with a stale ETag, quoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061306Z-e1a0a4fb/second",
+      "got_body": "20261230T061306Z-e1a0a4fb/first"
+    },
+    {
+      "name": "If-Match with a stale ETag, unquoted, is refused",
+      "want_status": 412,
+      "got_status": 200,
+      "want_body": "20261230T061306Z-e1a0a4fb/second",
+      "got_body": "20261230T061306Z-e1a0a4fb/stale-unquoted"
+    },
+    {
+      "name": "If-Match with an ETag never issued is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061306Z-e1a0a4fb/second",
+      "got_body": "20261230T061306Z-e1a0a4fb/stale-unquoted"
+    },
+    {
+      "name": "If-Match with the current ETag, unquoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T061306Z-e1a0a4fb/third",
+      "got_body": "20261230T061306Z-e1a0a4fb/third"
+    },
+    {
+      "name": "If-None-Match: * on a missing object is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T061306Z-e1a0a4fb/fresh",
+      "got_body": "20261230T061306Z-e1a0a4fb/fresh"
+    },
+    {
+      "name": "a second If-None-Match: * is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061306Z-e1a0a4fb/fresh",
+      "got_body": "20261230T061306Z-e1a0a4fb/fresh"
+    }
+  ],
+  "register": {
+    "ops": 1383,
+    "by_outcome": {
+      "cas:fail": 388,
+      "cas:info": 48,
+      "cas:ok": 53,
+      "create:fail": 76,
+      "create:info": 10,
+      "read:info": 84,
+      "read:ok": 724
+    },
+    "linearizable": "yes",
+    "direct": {}
+  },
+  "append": {
+    "final_len": 68,
+    "acked": 57,
+    "refused": 557,
+    "unknown": 70
+  },
+  "faults": {
+    "append": {
+      "delayed": 277,
+      "lost": 70,
+      "duplicated": 61,
+      "undupable": 0
+    },
+    "register": {
+      "delayed": 260,
+      "lost": 67,
+      "duplicated": 75,
+      "undupable": 0
+    }
+  },
+  "pass": false
+}

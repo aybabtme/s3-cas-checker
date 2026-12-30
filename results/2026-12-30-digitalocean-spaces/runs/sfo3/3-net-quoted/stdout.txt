@@ -1,0 +1,12 @@
+run 20261230T061425Z-3b56b2c6 on https://sfo3.digitaloceanspaces.com/s3cas-sfo3-20261230t060714-bd2f8a, output in runs/sfo3/3-net-quoted
+basic  pass  If-None-Match: * on an existing object is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, quoted, is applied (want 200, got 200)
+basic  pass  If-Match with a stale ETag, quoted, is refused (want 412, got 412)
+basic  pass  If-Match with a stale ETag, unquoted, is refused (want 412, got 412)
+basic  pass  If-Match with an ETag never issued is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, unquoted, is applied (want 200, got 200)
+basic  pass  If-None-Match: * on a missing object is applied (want 200, got 200)
+basic  pass  a second If-None-Match: * is refused (want 412, got 412)
+register  2637 ops map[cas:fail:761 cas:info:73 cas:ok:115 create:fail:127 create:info:25 read:info:122 read:ok:1414]  linearizable=yes  double-cas=0 double-create=0
+append  final=121 acked=112 refused=962 unknown=103  lost=0 phantom=0 duplicated=0 unexpected=0
+PASS

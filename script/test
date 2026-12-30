@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# script/test — every test in the repo.
+#   S3CAS_INTEGRATION=1  also run the end-to-end test against a local MinIO
+set -euo pipefail
+
+root="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+integration="${S3CAS_INTEGRATION:-0}"
+
+function check_format() {
+    local unformatted
+    unformatted="$(gofmt -l "${root}")"
+    [[ -z "${unformatted}" ]] || { printf 'test: not gofmt-ed:\n%s\n' "${unformatted}" >&2; return 1; }
+}
+
+function main() {
+    cd "${root}"
+    check_format
+    go vet ./...
+    S3CAS_INTEGRATION="${integration}" go test -race -count=1 ./...
+}
+
+main "$@"

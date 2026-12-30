@@ -1,0 +1,12 @@
+run 20261230T061523Z-bc478c40 on https://ric1.digitaloceanspaces.com/s3cas-ric1-20261230t060714-bd2f8a, output in runs/ric1/4-net-unquoted
+basic  pass  If-None-Match: * on an existing object is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, quoted, is applied (want 200, got 200)
+basic  pass  If-Match with a stale ETag, quoted, is refused (want 412, got 412)
+basic  pass  If-Match with a stale ETag, unquoted, is refused (want 412, got 412)
+basic  pass  If-Match with an ETag never issued is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, unquoted, is applied (want 200, got 200)
+basic  pass  If-None-Match: * on a missing object is applied (want 200, got 200)
+basic  pass  a second If-None-Match: * is refused (want 412, got 412)
+register  2099 ops map[cas:fail:579 cas:info:76 cas:ok:84 create:fail:123 create:info:23 read:info:117 read:ok:1097]  linearizable=yes  double-cas=0 double-create=0
+append  final=87 acked=75 refused=723 unknown=91  lost=0 phantom=0 duplicated=0 unexpected=0
+PASS

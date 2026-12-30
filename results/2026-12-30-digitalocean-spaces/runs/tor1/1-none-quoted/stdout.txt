@@ -1,0 +1,12 @@
+run 20261230T060814Z-35600b2a on https://tor1.digitaloceanspaces.com/s3cas-tor1-20261230t060714-bd2f8a, output in runs/tor1/1-none-quoted
+basic  pass  If-None-Match: * on an existing object is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, quoted, is applied (want 200, got 200)
+basic  pass  If-Match with a stale ETag, quoted, is refused (want 412, got 412)
+basic  pass  If-Match with a stale ETag, unquoted, is refused (want 412, got 412)
+basic  pass  If-Match with an ETag never issued is refused (want 412, got 412)
+basic  pass  If-Match with the current ETag, unquoted, is applied (want 200, got 200)
+basic  pass  If-None-Match: * on a missing object is applied (want 200, got 200)
+basic  pass  a second If-None-Match: * is refused (want 412, got 412)
+register  2439 ops map[cas:fail:807 cas:ok:99 create:fail:158 read:ok:1375]  linearizable=yes  double-cas=0 double-create=0
+append  final=81 acked=81 refused=864 unknown=0  lost=0 phantom=0 duplicated=0 unexpected=0
+PASS

@@ -1,0 +1,109 @@
+{
+  "run_id": "20261230T061139Z-3e44e491",
+  "endpoint": "https://sgp1.digitaloceanspaces.com",
+  "bucket": "s3cas-sgp1-20261230t060714-bd2f8a",
+  "options": {
+    "clients": "20",
+    "duration": "30s",
+    "etag": "quoted",
+    "faults": "net",
+    "prefix": "s3-cas-checker/20261230T061139Z-3e44e491/",
+    "sabotage": "none",
+    "seed": "1798611099122074000",
+    "workloads": "basic,register,append"
+  },
+  "basic": [
+    {
+      "name": "If-None-Match: * on an existing object is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061139Z-3e44e491/first",
+      "got_body": "20261230T061139Z-3e44e491/first"
+    },
+    {
+      "name": "If-Match with the current ETag, quoted, is applied",
+      "want_status": 200,
+      "got_status": 412,
+      "want_body": "20261230T061139Z-3e44e491/second",
+      "got_body": "20261230T061139Z-3e44e491/first",
+      "error": "operation error S3: PutObject, https response error StatusCode: 412, RequestID: tx0000069e0871500087fea-006b34a09d-7e1bb41b-sgp1b, HostID: 7e1bb41b-sgp1b-sgp1-zg02, api error PreconditionFailed: UnknownError"
+    },
+    {
+      "name": "If-Match with a stale ETag, quoted, is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061139Z-3e44e491/second",
+      "got_body": "20261230T061139Z-3e44e491/first"
+    },
+    {
+      "name": "If-Match with a stale ETag, unquoted, is refused",
+      "want_status": 412,
+      "got_status": 200,
+      "want_body": "20261230T061139Z-3e44e491/second",
+      "got_body": "20261230T061139Z-3e44e491/stale-unquoted"
+    },
+    {
+      "name": "If-Match with an ETag never issued is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061139Z-3e44e491/second",
+      "got_body": "20261230T061139Z-3e44e491/stale-unquoted"
+    },
+    {
+      "name": "If-Match with the current ETag, unquoted, is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T061139Z-3e44e491/third",
+      "got_body": "20261230T061139Z-3e44e491/third"
+    },
+    {
+      "name": "If-None-Match: * on a missing object is applied",
+      "want_status": 200,
+      "got_status": 200,
+      "want_body": "20261230T061139Z-3e44e491/fresh",
+      "got_body": "20261230T061139Z-3e44e491/fresh"
+    },
+    {
+      "name": "a second If-None-Match: * is refused",
+      "want_status": 412,
+      "got_status": 412,
+      "want_body": "20261230T061139Z-3e44e491/fresh",
+      "got_body": "20261230T061139Z-3e44e491/fresh"
+    }
+  ],
+  "register": {
+    "ops": 1529,
+    "by_outcome": {
+      "cas:fail": 476,
+      "cas:info": 64,
+      "create:fail": 71,
+      "create:info": 7,
+      "read:info": 89,
+      "read:ok": 822
+    },
+    "linearizable": "no",
+    "direct": {},
+    "timeline": "runs/sgp1/3-net-quoted/register-timeline.html"
+  },
+  "append": {
+    "final_len": 0,
+    "acked": 0,
+    "refused": 648,
+    "unknown": 73
+  },
+  "faults": {
+    "append": {
+      "delayed": 321,
+      "lost": 63,
+      "duplicated": 77,
+      "undupable": 0
+    },
+    "register": {
+      "delayed": 314,
+      "lost": 81,
+      "duplicated": 79,
+      "undupable": 0
+    }
+  },
+  "pass": false
+}

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# script/bootstrap — asserts the toolchain is present; installs minio for the end-to-end test.
+set -euo pipefail
+
+root="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+
+function require_go() {
+    command -v go >/dev/null || { echo "bootstrap: go is not on PATH; install it from https://go.dev/dl" >&2; return 1; }
+}
+
+function ensure_minio() {
+    command -v minio >/dev/null && return 0
+    command -v brew >/dev/null || { echo "bootstrap: minio is not on PATH and brew is missing; install minio by hand" >&2; return 1; }
+    brew install minio
+}
+
+function main() {
+    require_go
+    ensure_minio
+    (cd "${root}" && go mod download)
+}
+
+main "$@"
